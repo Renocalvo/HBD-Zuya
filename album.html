@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Editorial Album</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+    background:#0b0b0b;
+    color:#f5f0e8;
+    font-family:Arial,sans-serif;
+}
+header{
+    text-align:center;
+    padding:70px 20px 40px;
+}
+header h1{
+    font-size:52px;
+    font-family:Georgia,serif;
+    font-style:italic;
+    color:#d8b55b;
+}
+header p{
+    margin-top:12px;
+    letter-spacing:3px;
+    color:#999;
+    text-transform:uppercase;
+    font-size:12px;
+}
+.grid{
+    width:min(1200px,92%);
+    margin:40px auto;
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    grid-auto-rows:120px;
+    gap:12px;
+}
+.item{
+    position:relative;
+    overflow:hidden;
+    cursor:pointer;
+    background:#191919;
+}
+.item img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:block;
+    transition:.4s;
+}
+.item:hover img{transform:scale(1.05)}
+.item::after{
+    content:"+";
+    position:absolute;
+    inset:0;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:rgba(0,0,0,.45);
+    color:#fff;
+    font-size:34px;
+    opacity:0;
+    transition:.3s;
+}
+.item:hover::after{opacity:1}
+.small{grid-row:span 1;}
+.medium{grid-row:span 2;}
+.large{grid-row:span 3;}
+.tall{grid-row:span 4;}
+.wide{grid-column:span 2;grid-row:span 2;}
+
+@media(max-width:900px){
+.grid{grid-template-columns:repeat(3,1fr);}
+}
+@media(max-width:650px){
+.grid{
+grid-template-columns:repeat(2,1fr);
+grid-auto-rows:100px;
+}
+}
+.lightbox{
+position:fixed;
+inset:0;
+display:none;
+justify-content:center;
+align-items:center;
+background:rgba(0,0,0,.95);
+z-index:1000;
+}
+.lightbox.show{display:flex;}
+.lightbox img{
+max-width:90%;
+max-height:90%;
+object-fit:contain;
+}
+.close{
+position:absolute;
+top:20px;
+right:30px;
+font-size:40px;
+cursor:pointer;
+color:white;
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Full Album</h1>
+<p>Happy Birthday • Editorial Grid</p>
+</header>
+
+<div class="grid" id="grid"></div>
+
+<div class="lightbox" id="lightbox">
+<div class="close" onclick="closeLB()">×</div>
+<img id="preview">
+</div>
+
+<script>
+const layout=[
+'medium','small','small','medium',
+'tall','small','wide','medium',
+'small','large','small','medium',
+'small','small','large','wide',
+'small','medium','small','tall',
+'small','medium','small','large',
+'wide','small','medium','small',
+'large','medium'
+];
+
+// Placeholder images. Replace with your own:
+// photos/1.jpg, photos/2.jpg, dst.
+const grid=document.getElementById("grid");
+
+for(let i=1;i<=30;i++){
+ const div=document.createElement("div");
+ div.className="item "+layout[i-1];
+
+ const img=document.createElement("img");
+ img.src=`photos/${i}.jpeg`;
+ img.alt=`Photo ${i}`;
+
+ div.appendChild(img);
+
+ div.onclick=()=>{
+   document.getElementById("preview").src=img.src;
+   document.getElementById("lightbox").classList.add("show");
+ }
+
+ grid.appendChild(div);
+}
+
+function closeLB(){
+document.getElementById("lightbox").classList.remove("show");
+}
+
+document.getElementById("lightbox").onclick=e=>{
+if(e.target.id==="lightbox") closeLB();
+}
+</script>
+
+</body>
+</html>
